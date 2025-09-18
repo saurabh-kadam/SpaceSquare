@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squarespace</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --accent-color: #0066cc;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #212529;
+            --success-color: #28a745;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-dark);
+            margin: 0;
+            padding: 0;
+            padding-top: 76px;
+        }
+
+        /* Header Styles */
+        .navbar {
+            background-color: var(--primary-white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-black) !important;
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--primary-black) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+        .me-3{
+           background-color: var(--primary-black);
+            border-color: var(--primary-black);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            color: #e9ecef;
+        }
+        .me-3:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+            color: #e9ecef;
+        }
+        .btn-primary {
+            background-color: var(--primary-black);
+            border-color: var(--primary-black);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--gray-dark) 100%);
+            color: var(--primary-white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Billing Toggle */
+        .billing-toggle {
+            padding: 3rem 0;
+            background-color: var(--gray-light);
+            text-align: center;
+        }
+
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--accent-color);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-switch:before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-white);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.annual:before {
+            transform: translateX(30px);
+        }
+
+        .discount-badge {
+            background-color: var(--success-color);
+            color: var(--primary-white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* Pricing Cards */
+        .pricing-section {
+            padding: 6rem 0;
+        }
+
+        .pricing-card {
+            background: var(--primary-white);
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: var(--primary-white);
+            padding: 0.5rem 2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .plan-price {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-black);
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--gray-medium);
+        }
+
+        .plan-description {
+            text-align: center;
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            position: relative;
+            padding-left: 2rem;
+            color: var(--gray-dark);
+        }
+
+        .feature-list li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--success-color);
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+        }
+
+        .plan-button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-plan-primary {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            border: 2px solid var(--primary-black);
+        }
+
+        .btn-plan-primary:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+        }
+
+        .btn-plan-secondary {
+            background-color: transparent;
+            color: var(--primary-black);
+            border: 2px solid var(--primary-black);
+        }
+
+        .btn-plan-secondary:hover {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+            background-color: var(--gray-light);
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--primary-black);
+        }
+
+        .faq-item {
+            background: var(--primary-white);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-black);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: var(--gray-medium);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            padding: 4rem 0 2rem 0;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--primary-white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--primary-white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+             font-size: 2rem;
+            }
+            
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            .price-amount {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Squarespace</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates.html">Templates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="pricing.html">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resources.html">Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex">
+                    <a href="#" class="nav-link me-3">Log In</a>
+                    <button class="btn btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Simple, Transparent Pricing</h1>
+            <p class="page-subtitle">Choose the plan that's right for you and start building today</p>
+        </div>
+    </section>
+
+    <!-- Billing Toggle -->
+    <section class="billing-toggle">
+        <div class="container">
+            <div class="toggle-container">
+                <span class="toggle-label">Monthly</span>
+                <div class="toggle-switch annual"></div>
+                <span class="toggle-label">Annual <span class="discount-badge">Save 30%</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Personal Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card">
+                        <h3 class="plan-name">Personal</h3>
+                        <div class="plan-price">
+                            <span class="price-amount">$16</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                        <p class="plan-description">Perfect for personal websites and portfolios</p>
+                        <ul class="feature-list">
+                            <li>Squarespace branding</li>
+                            <li>SSL security</li>
+                            <li>Mobile responsive design</li>
+                            <li>SEO features</li>
+                            <li>Website analytics</li>
+                            <li>24/7 customer support</li>
+                        </ul>
+                        <button class="btn btn-plan-secondary plan-button">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3 class="plan-name">Business</h3>
+                        <div class="plan-price">
+                            <span class="price-amount">$23</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                        <p class="plan-description">Best for small businesses and entrepreneurs</p>
+                        <ul class="feature-list">
+                            <li>Everything in Personal</li>
+                            <li>Custom domain</li>
+                            <li>Professional email</li>
+                            <li>Promotional pop-ups</li>
+                            <li>Advanced analytics</li>
+                            <li>$100 Google Ads credit</li>
+                        </ul>
+                        <button class="btn btn-plan-primary plan-button">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Commerce Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card">
+                        <h3 class="plan-name">Commerce</h3>
+                        <div class="plan-price">
+                            <span class="price-amount">$27</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                        <p class="plan-description">For selling products online</p>
+                        <ul class="feature-list">
+                            <li>Everything in Business</li>
+                            <li>Sell unlimited products</li>
+                            <li>0% transaction fees</li>
+                            <li>Inventory management</li>
+                            <li>Abandoned cart recovery</li>
+                            <li>Advanced shipping</li>
+                        </ul>
+                        <button class="btn btn-plan-secondary plan-button">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Advanced Commerce Plan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card pricing-card">
+                        <h3 class="plan-name">Advanced</h3>
+                        <div class="plan-price">
+                            <span class="price-amount">$49</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                        <p class="plan-description">Advanced e-commerce functionality</p>
+                        <ul class="feature-list">
+                            <li>Everything in Commerce</li>
+                            <li>Advanced analytics</li>
+                            <li>Subscriptions</li>
+                            <li>Advanced discounting</li>
+                            <li>Multi-currency support</li>
+                            <li>Priority support</li>
+                        </ul>
+                        <button class="btn btn-plan-secondary plan-button">Get Started</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="text-center mt-5">
+                <p class="text-muted">All plans include a 14-day free trial. No credit card required.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I switch plans anytime?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and we'll prorate any billing adjustments.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is there a free trial?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            All plans come with a 14-day free trial. You can explore all features without any commitment or credit card required.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What payment methods do you accept?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            We accept all major credit cards (Visa, Mastercard, American Express, Discover) and PayPal for your convenience.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I cancel anytime?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Yes, you can cancel your subscription at any time. Your site will remain active until the end of your billing period.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Do you offer refunds?
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            We offer a 30-day money-back guarantee on all annual plans. If you're not satisfied, we'll provide a full refund.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="footer-title">Products</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link">Websites</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Online Stores</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Domains</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Templates</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="templates.html" class="footer-link">Template Store</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Business</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Portfolio</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="resources.html" class="footer-link">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Community</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Webinars</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link">About</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Press</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Squarespace, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

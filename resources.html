@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Squarespace</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --accent-color: #0066cc;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #212529;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-dark);
+            margin: 0;
+            padding: 0;
+            padding-top: 76px;
+        }
+
+
+         .page-header {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--gray-dark) 100%);
+            color: var(--primary-white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Header Styles */
+         .navbar {
+            background-color: var(--primary-white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-black) !important;
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--primary-black) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+        .me-3{
+           background-color: var(--primary-black);
+            border-color: var(--primary-black);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            color: #e9ecef;
+        }
+        .me-3:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+            color: #e9ecef;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-black);
+            border-color: var(--primary-black);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+        }
+
+         .page-header {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--gray-dark) 100%);
+            color: var(--primary-white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        /* Resource Categories */
+        .resource-categories {
+            padding: 4rem 0;
+            background-color: var(--gray-light);
+        }
+
+        .category-card {
+            background: var(--primary-white);
+            border: none;
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 1rem;
+        }
+
+        .category-description {
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+        }
+
+        .category-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .category-link:hover {
+            color: var(--primary-black);
+        }
+
+        /* Help Center Section */
+        .help-center-section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-black);
+        }
+
+        .help-article {
+            background: var(--primary-white);
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .help-article:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-black);
+            margin-bottom: 1rem;
+        }
+
+        .article-excerpt {
+            color: var(--gray-medium);
+            margin-bottom: 1rem;
+        }
+
+        .article-meta {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+        }
+
+        /* Blog Section */
+        .blog-section {
+            padding: 6rem 0;
+            background-color: var(--gray-light);
+        }
+
+        .blog-card {
+            background: var(--primary-white);
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .blog-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blog-1 { background-image: url('https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .blog-2 { background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .blog-3 { background-image: url('https://eaog2nkqckp.exactdn.com/wp-content/uploads/2024/10/112406_How_to_use_branding_in_your_email_marketing.webp?strip=all&lossy=1&ssl=1'); }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-date {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-black);
+            margin-bottom: 1rem;
+        }
+
+        .blog-excerpt {
+            color: var(--gray-medium);
+            line-height: 1.6;
+        }
+
+        /* Community Section */
+        .community-section {
+            padding: 6rem 0;
+            background: linear-gradient(45deg, var(--accent-color), #0052a3);
+            color: var(--primary-white);
+            text-align: center;
+        }
+
+        .community-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .community-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .btn-community {
+            background-color: var(--primary-white);
+            color: var(--accent-color);
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+        }
+
+        .btn-community:hover {
+            background-color: var(--gray-light);
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            padding: 4rem 0 2rem 0;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--primary-white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--primary-white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .community-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Squarespace</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates.html">Templates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pricing.html">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="resources.html">Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex">
+                    <a href="#" class="nav-link me-3">Log In</a>
+                    <button class="btn btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Resources & Support</h1>
+            <p class="page-subtitle">Everything you need to succeed with your Squarespace website</p>
+        </div>
+    </section>
+
+    <!-- Resource Categories -->
+    <section class="resource-categories">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3 class="category-title">Help Center</h3>
+                        <p class="category-description">Find answers to common questions and detailed guides for using Squarespace.</p>
+                        <a href="#help-center" class="category-link">Browse Help Articles →</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="category-title">Community Forum</h3>
+                        <p class="category-description">Connect with other Squarespace users and get advice from the community.</p>
+                        <a href="#community" class="category-link">Join the Community →</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="category-title">Webinars</h3>
+                        <p class="category-description">Join live training sessions and learn directly from Squarespace experts.</p>
+                        <a href="#" class="category-link">View Webinars →</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="category-title">Tutorials</h3>
+                        <p class="category-description">Step-by-step video tutorials to help you master Squarespace features.</p>
+                        <a href="#" class="category-link">Watch Tutorials →</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="category-title">Contact Support</h3>
+                        <p class="category-description">Get personalized help from our customer support team via email or chat.</p>
+                        <a href="#" class="category-link">Contact Us →</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="category-title">Developer Platform</h3>
+                        <p class="category-description">Documentation and tools for developers building on Squarespace.</p>
+                        <a href="#" class="category-link">Developer Docs →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Center Section -->
+    <section class="help-center-section" id="help-center">
+        <div class="container">
+            <h2 class="section-title">Popular Help Articles</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="help-article">
+                        <h3 class="article-title">Getting Started with Squarespace</h3>
+                        <p class="article-excerpt">Learn the basics of building your first website with our comprehensive getting started guide.</p>
+                        <div class="article-meta">Updated 2 days ago • 5 min read</div>
+                    </div>
+                    
+                    <div class="help-article">
+                        <h3 class="article-title">Customizing Your Template</h3>
+                        <p class="article-excerpt">Discover how to personalize your chosen template with custom colors, fonts, and layouts.</p>
+                        <div class="article-meta">Updated 1 week ago • 8 min read</div>
+                    </div>
+                    
+                    <div class="help-article">
+                        <h3 class="article-title">Setting Up Your Online Store</h3>
+                        <p class="article-excerpt">Complete guide to launching your e-commerce business with Squarespace Commerce.</p>
+                        <div class="article-meta">Updated 3 days ago • 12 min read</div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="help-article">
+                        <h3 class="article-title">SEO Best Practices</h3>
+                        <p class="article-excerpt">Optimize your website for search engines with these proven SEO strategies and tips.</p>
+                        <div class="article-meta">Updated 5 days ago • 10 min read</div>
+                    </div>
+                    
+                    <div class="help-article">
+                        <h3 class="article-title">Managing Your Domain</h3>
+                        <p class="article-excerpt">Learn how to connect, transfer, and manage your custom domain with Squarespace.</p>
+                        <div class="article-meta">Updated 1 week ago • 6 min read</div>
+                    </div>
+                    
+                    <div class="help-article">
+                        <h3 class="article-title">Mobile Optimization</h3>
+                        <p class="article-excerpt">Ensure your website looks great on all devices with our mobile optimization guide.</p>
+                        <div class="article-meta">Updated 4 days ago • 7 min read</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section">
+        <div class="container">
+            <h2 class="section-title">Latest from the Squarespace Blog</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card blog-card">
+                        <div class="blog-image blog-1"></div>
+                        <div class="blog-content">
+                            <div class="blog-date">March 15, 2025</div>
+                            <h3 class="blog-title">5 Website Design Trends for 2025</h3>
+                            <p class="blog-excerpt">Discover the latest design trends that will shape the web this year and how to implement them on your site.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card blog-card">
+                        <div class="blog-image blog-2"></div>
+                        <div class="blog-content">
+                            <div class="blog-date">March 12, 2025</div>
+                            <h3 class="blog-title">Growing Your Online Business</h3>
+                            <p class="blog-excerpt">Essential strategies for scaling your e-commerce business and increasing online sales.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card blog-card">
+                        <div class="blog-image blog-3"></div>
+                        <div class="blog-content">
+                            <div class="blog-date">March 10, 2025</div>
+                            <h3 class="blog-title">Email Marketing Best Practices</h3>
+                            <p class="blog-excerpt">Learn how to create effective email campaigns that engage your audience and drive conversions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section" id="community">
+        <div class="container">
+            <h2 class="community-title">Join Our Community</h2>
+            <p class="community-description">Connect with thousands of Squarespace users, share tips, and get inspiration for your projects.</p>
+            <div>
+                <button class="btn btn-community">Join the Forum</button>
+                <button class="btn btn-community">Follow on Social</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="footer-title">Products</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link">Websites</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Online Stores</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Domains</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Marketing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Templates</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="templates.html" class="footer-link">Template Store</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Business</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Portfolio</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="resources.html" class="footer-link">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Community</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Webinars</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link">About</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Press</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Squarespace, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Squarespace</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --accent-color: #0066cc;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #212529;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-dark);
+            margin: 0;
+            padding: 0;
+            padding-top: 76px;
+        }
+
+        /* Header Styles */
+        .navbar {
+            background-color: var(--primary-white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-black) !important;
+            text-decoration: none;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--primary-black) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+        .me-3{
+           background-color: var(--primary-black);
+            border-color: var(--primary-black);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            color: #e9ecef;
+        }
+        .me-3:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+            color: #e9ecef;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-black);
+            border-color: var(--primary-black);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gray-dark);
+            border-color: var(--gray-dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--gray-dark) 100%);
+            color: var(--primary-white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Feature Sections */
+        .feature-section {
+            padding: 6rem 0;
+        }
+
+        .feature-section:nth-child(even) {
+            background-color: var(--gray-light);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--primary-black);
+        }
+
+        .feature-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-image {
+            flex: 1;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e9ecef;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .feature-list li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+        }
+
+        /* Feature Images */
+        .design-image { background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .ecommerce-image { background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .seo-image { background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+        .analytics-image { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(45deg, var(--accent-color), #0052a3);
+            color: var(--primary-white);
+            padding: 6rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            padding: 6rem 0;
+        }
+
+        .feature-card {
+            background: var(--primary-white);
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-black);
+        }
+
+        .feature-card-description {
+            color: var(--gray-medium);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            padding: 4rem 0 2rem 0;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--primary-white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--primary-white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Squarespace</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates.html">Templates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pricing.html">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resources.html">Resources</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex">
+                    <a href="#" class="nav-link me-3">Log In</a>
+                    <button class="btn btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Powerful Features</h1>
+            <p class="page-subtitle">Everything you need to build and grow your online presence</p>
+        </div>
+    </section>
+
+    <!-- Design Feature Section -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-text">
+                    <h2 class="section-title">Beautiful Design Made Simple</h2>
+                    <p class="feature-description">
+                        Create stunning websites with our award-winning templates and intuitive design tools. 
+                        No coding required - just drag, drop, and customize to make it yours.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Responsive design that looks great on all devices</li>
+                        <li>Professional templates designed by experts</li>
+                        <li>Drag-and-drop page builder</li>
+                        <li>Custom fonts, colors, and styling options</li>
+                        <li>Image editing and optimization tools</li>
+                    </ul>
+                </div>
+                <div class="feature-image design-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-commerce Feature Section -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-image ecommerce-image"></div>
+                <div class="feature-text">
+                    <h2 class="section-title">Powerful E-commerce</h2>
+                    <p class="feature-description">
+                        Sell products and services online with built-in payment processing, inventory management, 
+                        and marketing tools. Everything you need to run a successful online business.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Secure payment processing with Stripe and PayPal</li>
+                        <li>Inventory tracking and management</li>
+                        <li>Flexible shipping and tax calculations</li>
+                        <li>Digital product delivery</li>
+                        <li>Abandoned cart recovery</li>
+                        <li>Discount codes and promotions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO Feature Section -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-text">
+                    <h2 class="section-title">Built-in SEO & Marketing</h2>
+                    <p class="feature-description">
+                        Get found online with powerful SEO tools and marketing features. Drive traffic, 
+                        engage visitors, and grow your audience with integrated marketing tools.
+                    </p>
+                    <ul class="feature-list">
+                        <li>SEO optimization tools and guidance</li>
+                        <li>Email marketing campaigns</li>
+                        <li>Social media integration</li>
+                        <li>Google Analytics integration</li>
+                        <li>Custom meta tags and descriptions</li>
+                        <li>Site search optimization</li>
+                    </ul>
+                </div>
+                <div class="feature-image seo-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Feature Section -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-image analytics-image"></div>
+                <div class="feature-text">
+                    <h2 class="section-title">Analytics & Insights</h2>
+                    <p class="feature-description">
+                        Track your website's performance with detailed analytics and insights. 
+                        Make data-driven decisions to improve your online presence and grow your business.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Real-time website traffic analytics</li>
+                        <li>E-commerce sales tracking</li>
+                        <li>Visitor behavior insights</li>
+                        <li>Mobile performance metrics</li>
+                        <li>Email campaign analytics</li>
+                        <li>Custom reporting and exports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <span class="stat-number">3M+</span>
+                        <span class="stat-label">Websites Created</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime Guarantee</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Customer Support</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Award-Winning Templates</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Features Grid -->
+    <section class="features-grid">
+        <div class="container">
+            <h2 class="text-center mb-5" style="font-size: 2.5rem; font-weight: 700;">More Powerful Features</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-card-title">Mobile Responsive</h3>
+                        <p class="feature-card-description">Your website automatically adapts to look perfect on any device, from desktop to mobile.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3 class="feature-card-title">SSL Security</h3>
+                        <p class="feature-card-description">Built-in SSL certificates keep your website secure and boost your search engine rankings.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3 class="feature-card-title">Reliable Hosting</h3>
+                        <p class="feature-card-description">Fast, secure hosting with automatic backups and 99.9% uptime guarantee.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="feature-card-title">Scheduling</h3>
+                         <p class="feature-card-description">Easily manage appointments and bookings with integrated scheduling tools.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-card-title">Customer Management</h3>
+                        <p class="feature-card-description">Keep track of your customers and their interactions with built-in CRM features.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="feature-card-title">Fast Performance</h3>
+                        <p class="feature-card-description">Optimized for speed to ensure your website loads quickly and efficiently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4 class="footer-title">About Squarespace</h4>
+                    <p>Squarespace is a leading website building platform that empowers individuals and businesses to create beautiful, professional websites with ease.</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="templates.html" class="footer-link">Templates</a></li>
+                        <li><a href="features.html" class="footer-link">Features</a></li>
+                        <li><a href="pricing.html" class="footer-link">Pricing</a></li>
+                        <li><a href="resources.html" class="footer-link">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <p>Email: support@squarespace.com</p>
+                    <p>Phone: +1 (800) 123-4567</p>
+                    <p>Address: 123 Squarespace St, New York, NY 10001</p>
+                </div>
+            </div>
+            <div class="footer-bottom mt-4">
+                &copy; 2024 Squarespace. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
